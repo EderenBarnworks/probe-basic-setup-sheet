@@ -80,6 +80,10 @@ Two example sheets to try are in `examples/` (put a G-code file with the same na
 ## Notes
 
 - If the calculating DRO fields can't be loaded, the tab still shows sheet and WCS buttons.
+- If the sheet stays black (remote desktop, weak graphics) and `SOFTWARE_RENDERING = 1` doesn't help,
+  the WebEngine flags must be set before Probe Basic creates its QApplication, e.g. in a small
+  wrapper script used as `[DISPLAY] DISPLAY = …` that sets `QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --disable-gpu-compositing"`
+  and `QT_QUICK_BACKEND=software`, imports `PySide6.QtWebEngineWidgets` and then runs the original start script.
 - Shared as is. Issues and pull requests are welcome, but there's no promise of support.
 
 ## Deutsch (kurz)
